@@ -13,7 +13,7 @@ Paste this anywhere in your HTML:
 
 ```html
 <div data-uaedahab-widget="ticker"></div>
-<script src="https://cdn.jsdelivr.net/gh/uae-dahab/uae-dahab-gold-widgets@main/widget/aed-ticker.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/accmu7amad-star/uae-dahab-gold-widgets@main/widget/aed-ticker.js"></script>
 ```
 
 For the price table:
@@ -42,7 +42,7 @@ appreciated and is what keeps this feed free.
 ## Other currencies
 
 Need prices in SAR, QAR, KWD, EGP or other currencies? Use the multi-currency edition:
-[uae-dahab-gold-widgets-fx](https://github.com/uae-dahab/uae-dahab-gold-widgets-fx)
+[uae-dahab-gold-widgets-fx](https://github.com/accmu7amad-star/uae-dahab-gold-widgets-fx)
 
 ## License
 

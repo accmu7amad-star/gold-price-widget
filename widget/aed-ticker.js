@@ -1,11 +1,11 @@
 /* UAE Dahab Gold Widgets (AED) - embed live UAE gold prices on any site.
  * Data: https://uae-dahab.com feed (refreshed every ~5 minutes via CDN mirror).
- * No API key. Usage and options: https://github.com/uae-dahab/uae-dahab-gold-widgets
+ * No API key. Usage and options: https://github.com/accmu7amad-star/uae-dahab-gold-widgets
  */
 (function () {
   "use strict";
   var FEEDS = [
-    "https://cdn.jsdelivr.net/gh/uae-dahab/uae-dahab-gold-widgets@main/feed/latest.json",
+    "https://cdn.jsdelivr.net/gh/accmu7amad-star/uae-dahab-gold-widgets@main/feed/latest.json",
     "https://uae-dahab.com/api/gold-prices"
   ];
   var REFRESH_MS = 5 * 60 * 1000;
