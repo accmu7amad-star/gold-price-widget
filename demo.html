@@ -3,23 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UAE Dahab Gold Widgets - Demo</title>
-<style>body{font:15px system-ui,sans-serif;background:#f7f5ef;margin:0;padding:32px;display:grid;gap:20px;justify-items:center}h1{font-size:20px}section{width:100%;max-width:640px}</style>
+<title>gold-price-widget demo</title>
+<style>*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:#1f2328;background:#fff}header{border-bottom:1px solid #d0d7de;padding:16px 24px;display:flex;gap:12px;align-items:baseline}header b{font-size:18px}header span{color:#656d76}main{max-width:960px;margin:0 auto;padding:24px;display:grid;gap:28px}h2{font-size:16px;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid #d0d7de}.row{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}@media(max-width:700px){.row{grid-template-columns:1fr}}pre{margin:0;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;padding:12px;overflow:auto;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}.preview{border:1px solid #d0d7de;border-radius:6px;padding:16px;background:#fff}.preview.dark{background:#0d1117}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}footer{padding:24px;text-align:center;color:#656d76;font-size:13px}a{color:#0969da}</style>
 </head>
 <body>
-<h1>UAE Dahab Gold Widgets - Live Demo</h1>
+<header><b>gold-price-widget</b><span>Live gold prices in AED. One script tag, no dependencies.</span></header>
+<main>
 <section>
-  <h2>Ticker bar (light)</h2>
-  <div data-uaedahab-widget="ticker"></div>
+  <h2>Ticker</h2>
+  <div class="row">
+    <pre>&lt;div data-gold-widget="ticker"&gt;&lt;/div&gt;</pre>
+    <div class="preview"><div data-gold-widget="ticker"></div></div>
+  </div>
 </section>
 <section>
-  <h2>Ticker bar (dark)</h2>
-  <div data-uaedahab-widget="ticker" data-theme="dark"></div>
+  <h2>Ticker, dark theme</h2>
+  <div class="row">
+    <pre>&lt;div data-gold-widget="ticker"
+     data-theme="dark"&gt;&lt;/div&gt;</pre>
+    <div class="preview dark"><div data-gold-widget="ticker" data-theme="dark"></div></div>
+  </div>
 </section>
 <section>
-  <h2>Price table</h2>
-  <div data-uaedahab-widget="table"></div>
+  <h2>Table</h2>
+  <div class="row">
+    <pre>&lt;div data-gold-widget="table"&gt;&lt;/div&gt;</pre>
+    <div class="preview"><div data-gold-widget="table"></div></div>
+  </div>
 </section>
-<script src="https://cdn.jsdelivr.net/gh/accmu7amad-star/uae-dahab-gold-widgets@main/widget/aed-ticker.js"></script>
+<section>
+  <h2>Install</h2>
+  <pre>&lt;script src="https://cdn.jsdelivr.net/gh/accmu7amad-star/gold-price-widget@main/widget/aed-ticker.js"&gt;&lt;/script&gt;</pre>
+</section>
+</main>
+<footer><a href="https://github.com/accmu7amad-star/gold-price-widget">Source on GitHub</a> &middot; MIT license</footer>
+<script src="https://cdn.jsdelivr.net/gh/accmu7amad-star/gold-price-widget@main/widget/aed-ticker.js"></script>
 </body>
 </html>

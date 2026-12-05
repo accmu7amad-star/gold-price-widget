@@ -1,49 +1,61 @@
-# UAE Dahab Gold Widgets (AED)
+# gold-price-widget
 
-Free, embeddable gold price widgets for websites, powered by live UAE gold prices from
-[uae-dahab.com](https://uae-dahab.com). No API key, no signup, no dependencies.
+Lightweight, dependency-free JavaScript widgets that show live gold prices in UAE dirhams (AED).
+No API key, no build step, one script tag.
 
-- **Ticker bar** - gram prices for 24K / 22K / 21K / 18K in AED
-- **Price table** - gram, ounce, tola, kilogram and gold pound in AED
-- Light and dark themes, RTL-friendly, auto-refreshes every 5 minutes
+- **Ticker**: gram prices for 24K, 22K, 21K and 18K
+- **Table**: gram, ounce, tola, kilogram and gold pound
+- Light and dark themes, RTL support, refreshes every 5 minutes
+- Served from a static CDN feed, so it adds no load to any origin server
 
-## Quick start
+[Live demo](https://accmu7amad-star.github.io/gold-price-widget/demo.html)
 
-Paste this anywhere in your HTML:
-
-```html
-<div data-uaedahab-widget="ticker"></div>
-<script src="https://cdn.jsdelivr.net/gh/accmu7amad-star/uae-dahab-gold-widgets@main/widget/aed-ticker.js"></script>
-```
-
-For the price table:
+## Install
 
 ```html
-<div data-uaedahab-widget="table"></div>
+<div data-gold-widget="ticker"></div>
+<script src="https://cdn.jsdelivr.net/gh/accmu7amad-star/gold-price-widget@main/widget/aed-ticker.js"></script>
 ```
 
-Dark theme: add `data-theme="dark"` to the widget div.
+Table:
 
-**Live demo:** open `demo.html` in this repo (or enable GitHub Pages and visit the demo page).
+```html
+<div data-gold-widget="table"></div>
+```
 
-## Data source
+## Options
 
-Prices are calculated reference prices (not retail quotes): spot XAU/USD via
+| Attribute | Values | Default |
+| --- | --- | --- |
+| `data-gold-widget` | `ticker`, `table` | `ticker` |
+| `data-theme` | `light`, `dark` | `light` |
+| `dir` | `ltr`, `rtl` | page direction |
+
+## Feed
+
+The widget reads a static JSON file refreshed every 5 minutes by a GitHub Actions job:
+
+```
+https://cdn.jsdelivr.net/gh/accmu7amad-star/gold-price-widget@main/feed/latest.json
+```
+
+You can use the same file directly in your own code. If the CDN is unreachable the widget falls
+back to the live endpoint at `https://uae-dahab.com/api/gold-prices` (CORS enabled, rate limited).
+
+## Data
+
+Prices are calculated reference prices, not retail quotes: spot XAU/USD from
 [gold-api.com](https://gold-api.com/), converted at the fixed USD/AED peg of 3.6725.
-Methodology: <https://uae-dahab.com/methodology>
-
-The widget loads a cached JSON feed refreshed every ~5 minutes from a CDN mirror of
-`https://uae-dahab.com/api/gold-prices`, so your visitors never hit the origin server.
-If the mirror is unreachable it falls back to the live endpoint (rate-limited, CORS-open).
-
-Every widget includes a small "Powered by UAE Dahab" attribution link. Keeping it is
-appreciated and is what keeps this feed free.
+Method: <https://uae-dahab.com/methodology>
 
 ## Other currencies
 
-Need prices in SAR, QAR, KWD, EGP or other currencies? Use the multi-currency edition:
-[uae-dahab-gold-widgets-fx](https://github.com/accmu7amad-star/uae-dahab-gold-widgets-fx)
+See [gold-price-widget-multicurrency](https://github.com/accmu7amad-star/gold-price-widget-multicurrency).
+
+## Attribution
+
+The widget footer includes a small "Powered by UAE Dahab" link. Please keep it in place.
 
 ## License
 
-MIT - see [LICENSE](LICENSE).
+MIT

@@ -1,11 +1,11 @@
-/* UAE Dahab Gold Widgets (AED) - embed live UAE gold prices on any site.
- * Data: https://uae-dahab.com feed (refreshed every ~5 minutes via CDN mirror).
- * No API key. Usage and options: https://github.com/accmu7amad-star/uae-dahab-gold-widgets
+/* Gold Price Widget (AED) - embeddable live gold price ticker and table.
+ * Data: cached JSON feed, refreshed every ~5 minutes via CDN mirror.
+ * No API key. Usage and options: https://github.com/accmu7amad-star/gold-price-widget
  */
 (function () {
   "use strict";
   var FEEDS = [
-    "https://cdn.jsdelivr.net/gh/accmu7amad-star/uae-dahab-gold-widgets@main/feed/latest.json",
+    "https://cdn.jsdelivr.net/gh/accmu7amad-star/gold-price-widget@main/feed/latest.json",
     "https://uae-dahab.com/api/gold-prices"
   ];
   var REFRESH_MS = 5 * 60 * 1000;
@@ -76,12 +76,12 @@
   }
 
   function boot() {
-    var nodes = document.querySelectorAll("[data-uaedahab-widget]");
+    var nodes = document.querySelectorAll("[data-gold-widget]");
     if (!nodes.length) return;
     function paint() {
       fetchFeed(0).then(function (data) {
         nodes.forEach(function (el) {
-          var type = el.getAttribute("data-uaedahab-widget") || "ticker";
+          var type = el.getAttribute("data-gold-widget") || "ticker";
           var opts = { theme: el.getAttribute("data-theme"), dir: el.getAttribute("dir") || document.dir };
           if (type === "table") renderTable(el, data, opts); else renderTicker(el, data, opts);
         });
