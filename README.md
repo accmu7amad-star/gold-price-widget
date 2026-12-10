@@ -5,7 +5,7 @@ No API key, no build step, one script tag.
 
 - **Ticker**: gram prices for 24K, 22K, 21K and 18K
 - **Table**: gram, ounce, tola, kilogram and gold pound
-- Light and dark themes, RTL support, refreshes every 5 minutes
+- Light and dark themes, RTL support, shows how old its data is and marks it "Not live" after 30 minutes
 - Served from a static CDN feed, so it adds no load to any origin server
 
 [Live demo](https://accmu7amad-star.github.io/gold-price-widget/demo.html)
@@ -33,14 +33,14 @@ Table:
 
 ## Feed
 
-The widget reads a static JSON file refreshed every 5 minutes by a GitHub Actions job:
+The widget reads a static JSON file. A script on the UAE Dahab server tries to update it every 5 minutes. The feed can be late (server or GitHub downtime, and CDN caching of up to 12 hours on the `@main` path), so every feed carries its own `ts` timestamp and the widget shows the age of the numbers it displays:
 
 ```
 https://cdn.jsdelivr.net/gh/accmu7amad-star/gold-price-widget@main/feed/latest.json
 ```
 
-You can use the same file directly in your own code. If the CDN is unreachable the widget falls
-back to the live endpoint at `https://uae-dahab.com/api/gold-prices` (CORS enabled, rate limited).
+You can use the same file directly in your own code, and you should check `ts` before trusting a price. If the CDN copy is older than 30 minutes or unreachable, the widget tries
+the live endpoint at `https://uae-dahab.com/api/gold-prices` (CORS enabled, rate limited).
 
 ## Data
 

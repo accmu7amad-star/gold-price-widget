@@ -1,6 +1,7 @@
 /* Gold Price Widget (AED) - embeddable live gold price ticker and table.
- * Data: cached JSON feed, refreshed every ~5 minutes via CDN mirror.
- * No API key. Usage and options: https://github.com/accmu7amad-star/gold-price-widget
+ * Data: JSON feed with its own timestamp. The widget shows the feed age and
+ * marks prices older than 30 minutes as not live. No API key.
+ * Usage and options: https://github.com/accmu7amad-star/gold-price-widget
  */
 (function () {
   "use strict";
@@ -9,17 +10,47 @@
     "https://uae-dahab.com/api/gold-prices"
   ];
   var REFRESH_MS = 5 * 60 * 1000;
+  var STALE_MS = 30 * 60 * 1000;
+
+  function ageMs(data) {
+    var t = data && data.ts ? Date.parse(data.ts) : NaN;
+    return isNaN(t) ? Infinity : Date.now() - t;
+  }
+
+  function agoText(ms) {
+    if (!isFinite(ms)) return "update time unknown";
+    var m = Math.max(0, Math.round(ms / 60000));
+    if (m < 1) return "updated just now";
+    if (m < 60) return "updated " + m + " min ago";
+    var h = Math.floor(m / 60);
+    if (h < 48) return "updated " + h + " h ago";
+    return "updated " + Math.floor(h / 24) + " d ago";
+  }
+
+  function statusLine(data, theme) {
+    var ms = ageMs(data), stale = !(ms <= STALE_MS);
+    var s = document.createElement("span");
+    s.style.cssText = "font:11px system-ui,sans-serif;opacity:" + (stale ? "1" : ".65") + ";color:" +
+      (stale ? "#b3261e" : (theme === "dark" ? "#e8c96a" : "#8a6d1d")) + ";";
+    s.textContent = (stale ? "Not live: " : "") + agoText(ms);
+    return s;
+  }
 
   function fmt(n, d) {
     return Number(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
   }
 
-  function fetchFeed(i) {
-    if (i >= FEEDS.length) return Promise.reject(new Error("no feed"));
+  // Try each feed in order and keep the first one that is fresh. If none is
+  // fresh, return the newest one found so the widget can label it as not live.
+  function fetchFeed(i, best) {
+    if (i >= FEEDS.length) return best ? Promise.resolve(best) : Promise.reject(new Error("no feed"));
     return fetch(FEEDS[i], { cache: "no-store" }).then(function (r) {
       if (!r.ok) throw new Error("feed " + r.status);
       return r.json();
-    }).catch(function () { return fetchFeed(i + 1); });
+    }).then(function (d) {
+      if (ageMs(d) <= STALE_MS) return d;
+      return fetchFeed(i + 1, !best || ageMs(d) < ageMs(best) ? d : best);
+    }, function () { return fetchFeed(i + 1, best); });
   }
 
   function poweredBy(theme) {
@@ -49,6 +80,7 @@
       'padding:8px 14px;font:14px system-ui,sans-serif">' +
       '<span style="font-weight:700">Gold/g</span>' +
       '<span style="opacity:.4;padding:0 8px">|</span>' + items + "</div>";
+    el.firstChild.appendChild(statusLine(data, theme));
     el.firstChild.appendChild(poweredBy(theme));
     el.firstChild.style.gap = "10px";
   }
@@ -69,6 +101,7 @@
       '<div dir="' + (opts.dir || "ltr") + '" style="background:' + bg + ";color:" + fg + ";border:1px solid " + border +
       ';border-radius:8px;overflow:hidden;font:14px system-ui,sans-serif;max-width:340px">' +
       '<table style="width:100%;border-collapse:collapse"><tbody>' + rows + "</tbody></table></div>";
+    el.firstChild.appendChild(statusLine(data, theme));
     el.firstChild.appendChild(poweredBy(theme));
     el.firstChild.style.paddingBottom = "6px";
     el.firstChild.lastChild.style.display = "block";
@@ -79,7 +112,7 @@
     var nodes = document.querySelectorAll("[data-gold-widget]");
     if (!nodes.length) return;
     function paint() {
-      fetchFeed(0).then(function (data) {
+      fetchFeed(0, null).then(function (data) {
         nodes.forEach(function (el) {
           var type = el.getAttribute("data-gold-widget") || "ticker";
           var opts = { theme: el.getAttribute("data-theme"), dir: el.getAttribute("dir") || document.dir };
