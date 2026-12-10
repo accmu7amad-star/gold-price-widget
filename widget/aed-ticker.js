@@ -6,8 +6,9 @@
 (function () {
   "use strict";
   var FEEDS = [
-    "https://cdn.jsdelivr.net/gh/accmu7amad-star/gold-price-widget@main/feed/latest.json",
-    "https://uae-dahab.com/api/gold-prices"
+    "https://uae-dahab.com/api/gold-prices",
+    "https://raw.githubusercontent.com/accmu7amad-star/gold-price-widget/main/feed/latest.json",
+    "https://cdn.jsdelivr.net/gh/accmu7amad-star/gold-price-widget@main/feed/latest.json"
   ];
   var REFRESH_MS = 5 * 60 * 1000;
   var STALE_MS = 30 * 60 * 1000;

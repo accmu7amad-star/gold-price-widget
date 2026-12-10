@@ -33,14 +33,13 @@ Table:
 
 ## Feed
 
-The widget reads a static JSON file. A script on the UAE Dahab server tries to update it every 5 minutes. The feed can be late (server or GitHub downtime, and CDN caching of up to 12 hours on the `@main` path), so every feed carries its own `ts` timestamp and the widget shows the age of the numbers it displays:
+A script on the UAE Dahab server tries to update a static copy of the feed every 5 minutes. The static copy can be late (server or GitHub downtime, and CDN caching of up to 12 hours on the `@main` path), so every feed carries its own `ts` timestamp and the widget shows the age of the numbers it displays. Static copy on the CDN:
 
 ```
 https://cdn.jsdelivr.net/gh/accmu7amad-star/gold-price-widget@main/feed/latest.json
 ```
 
-You can use the same file directly in your own code, and you should check `ts` before trusting a price. If the CDN copy is older than 30 minutes or unreachable, the widget tries
-the live endpoint at `https://uae-dahab.com/api/gold-prices` (CORS enabled, rate limited).
+You can use the same file directly in your own code, and you should check `ts` before trusting a price. The widget reads the live endpoint `https://uae-dahab.com/api/gold-prices` first (CORS enabled, rate limited). If it is unreachable or older than 30 minutes, it falls back to the static copy on GitHub and then the CDN copy, and always shows the age of what it displays.
 
 ## Data
 
