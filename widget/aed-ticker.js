@@ -12,6 +12,19 @@
   ];
   var REFRESH_MS = 5 * 60 * 1000;
   var STALE_MS = 30 * 60 * 1000;
+  var PING_URL = "https://uae-dahab.com/api/widget-ping";
+
+  // First-load ping: tells us which page embedded the widget even when the
+  // browser suppresses the Referer header. Once per page load, origin + path
+  // only (no query string, no cookies, no storage, no personal data), and it
+  // fails silently so the widget is never affected if the endpoint is down.
+  function ping() {
+    try {
+      var u = PING_URL + "?u=" + encodeURIComponent(location.origin + location.pathname);
+      if (navigator.sendBeacon) { navigator.sendBeacon(u); return; }
+      fetch(u, { mode: "no-cors", cache: "no-store", keepalive: true }).catch(function () {});
+    } catch (e) {}
+  }
 
   function ageMs(data) {
     var t = data && data.ts ? Date.parse(data.ts) : NaN;
@@ -112,6 +125,7 @@
   function boot() {
     var nodes = document.querySelectorAll("[data-gold-widget]");
     if (!nodes.length) return;
+    ping();
     function paint() {
       fetchFeed(0, null).then(function (data) {
         nodes.forEach(function (el) {

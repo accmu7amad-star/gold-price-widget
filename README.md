@@ -51,6 +51,10 @@ Method: <https://uae-dahab.com/methodology>
 
 See [gold-price-widget-multicurrency](https://github.com/accmu7amad-star/gold-price-widget-multicurrency).
 
+## Privacy note
+
+On first load the widget sends one lightweight ping to `https://uae-dahab.com/api/widget-ping` carrying only the host page origin and path (for example `https://example.com/page`). This lets us see which sites embed the widget even when the browser hides the Referer header. The ping carries no cookies, no query string from your page, no storage, and no personal data, and it fails silently: if the endpoint is unreachable the widget is unaffected.
+
 ## Attribution
 
 The widget footer includes a small "Powered by UAE Dahab" link. Please keep it in place.
