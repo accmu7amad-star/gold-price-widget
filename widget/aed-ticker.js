@@ -1,14 +1,14 @@
 /* Gold Price Widget (AED) - embeddable live gold price ticker and table.
  * Data: JSON feed with its own timestamp. The widget shows the feed age and
  * marks prices older than 30 minutes as not live. No API key.
- * Usage and options: https://github.com/accmu7amad-star/gold-price-widget
+ * Usage and options: https://github.com/redtut/gold-price-widget
  */
 (function () {
   "use strict";
   var FEEDS = [
     "https://uae-dahab.com/api/gold-prices",
-    "https://raw.githubusercontent.com/accmu7amad-star/gold-price-widget/main/feed/latest.json",
-    "https://cdn.jsdelivr.net/gh/accmu7amad-star/gold-price-widget@main/feed/latest.json"
+    "https://raw.githubusercontent.com/redtut/gold-price-widget/main/feed/latest.json",
+    "https://cdn.jsdelivr.net/gh/redtut/gold-price-widget@main/feed/latest.json"
   ];
   var REFRESH_MS = 5 * 60 * 1000;
   var STALE_MS = 30 * 60 * 1000;
